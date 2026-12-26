@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="SchichtPilot – Schichten, Aufgaben und Übergaben einfach organisieren.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>SchichtPilot</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">S</div><div><strong>SchichtPilot</strong><small>Schichtorganisation</small></div></div>
+    <button id="installBtn" class="button button-outline hidden">Installieren</button>
+  </header>
+
+  <main class="shell">
+    <section id="welcome" class="hero">
+      <p class="eyebrow">WILLKOMMEN BEI SCHICHTPILOT</p>
+      <h1>Deine Schicht.<br><span>Alles im Blick.</span></h1>
+      <p class="muted">Schichten, Aufgaben und Übergaben an einem Ort.</p>
+      <div class="login-card">
+        <label for="nameInput">Dein Name</label>
+        <input id="nameInput" placeholder="z. B. Emanuele" autocomplete="name">
+        <label for="roleInput">Ansicht auswählen</label>
+        <select id="roleInput"><option value="employee">Mitarbeiter</option><option value="admin">Administrator (Demo)</option></select>
+        <button id="loginBtn" class="button button-primary full">Weiter</button>
+        <p class="tiny muted">Demo-Prototyp: Anmeldung und Daten sind derzeit nur lokal auf diesem Gerät gespeichert.</p>
+      </div>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="welcome-row">
+        <div><p class="eyebrow" id="todayLabel"></p><h1 id="greeting">Hallo!</h1></div>
+        <button id="logoutBtn" class="button button-outline">Abmelden</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="overview">Übersicht</button>
+        <button class="tab" data-tab="tasks">Aufgaben</button>
+        <button class="tab" data-tab="handover">Übergabe</button>
+        <button id="adminTab" class="tab hidden" data-tab="manage">Verwaltung</button>
+      </div>
+
+      <section id="panel-overview" class="panel">
+        <div class="section-head"><div><p class="eyebrow">DEIN ARBEITSTAG</p><h2>Meine Schicht</h2></div><span class="pill" id="shiftStatus">Heute</span></div>
+        <div id="myShift" class="shift-card"></div>
+        <h2 class="subheading">Nächste Aufgaben</h2>
+        <div id="overviewTasks" class="task-list"></div>
+      </section>
+
+      <section id="panel-tasks" class="panel hidden">
+        <p class="eyebrow">CHECKLISTE</p><h2>Meine Aufgaben</h2>
+        <div id="allTasks" class="task-list"></div>
+      </section>
+
+      <section id="panel-handover" class="panel hidden">
+        <p class="eyebrow">SCHICHTWECHSEL</p><h2>Schichtübergabe</h2>
+        <div class="card">
+          <label for="handoverText">Was muss die nächste Schicht wissen?</label>
+          <textarea id="handoverText" rows="4" placeholder="z. B. Kassenbestand geprüft, Lieferung kommt noch ..."></textarea>
+          <button id="saveHandover" class="button button-primary">Übergabe speichern</button>
+        </div>
+        <div id="handoverList" class="feed"></div>
+      </section>
+
+      <section id="panel-manage" class="panel hidden">
+        <p class="eyebrow">ADMIN-BEREICH</p><h2>Verwaltung</h2>
+        <div class="card">
+          <h3>Schicht zuweisen</h3>
+          <label for="employeeName">Mitarbeiter</label><input id="employeeName" placeholder="Name">
+          <div class="two-col"><div><label for="shiftType">Schicht</label><select id="shiftType"><option>Frühschicht</option><option>Spätschicht</option><option>Nachtschicht</option></select></div><div><label for="shiftTime">Uhrzeit</label><input id="shiftTime" value="06:00–14:00"></div></div>
+          <label for="shiftDate">Datum</label><input id="shiftDate" type="date">
+          <button id="addShift" class="button button-primary">Schicht speichern</button>
+        </div>
+        <div class="card">
+          <h3>Aufgabe erstellen</h3>
+          <label for="taskTitle">Aufgabe</label><input id="taskTitle" placeholder="z. B. Verkaufsfläche kontrollieren">
+          <label for="taskAssignee">Zuweisen an (Name oder „Alle“)</label><input id="taskAssignee" placeholder="Alle">
+          <button id="addTask" class="button button-primary">Aufgabe hinzufügen</button>
+        </div>
+        <h3 class="subheading">Alle Schichten</h3><div id="shiftList" class="feed"></div>
+      </section>
+    </section>
+    <footer><span>SchichtPilot</span><span>Einfach. Übersichtlich. Gemeinsam.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
